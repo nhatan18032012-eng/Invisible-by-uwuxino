@@ -1,0 +1,78 @@
+local Players = game:GetService("Players")
+local UIS = game:GetService("UserInputService")
+local player = Players.LocalPlayer
+
+local function setupCharacter(char)
+	local humanoid = char:WaitForChild("Humanoid")
+	local invisible = false
+
+	-- GUI only create once
+	local gui = player.PlayerGui:FindFirstChild("HideGui")
+	if not gui then
+		gui = Instance.new("ScreenGui")
+		gui.Name = "HideGui"
+		gui.ResetOnSpawn = false
+		gui.Parent = player:WaitForChild("PlayerGui")
+
+		-- Mobile Button
+		local button = Instance.new("TextButton")
+		button.Name = "HideButton"
+		button.Text = "Hide"
+		button.Size = UDim2.new(0,100,0,40)
+		button.Position = UDim2.new(1,-110,0,10)
+		button.BackgroundColor3 = Color3.fromRGB(255,0,0)
+		button.TextColor3 = Color3.new(1,1,1)
+		button.Parent = gui
+
+		-- 👇 Thêm chữ "by uwuxino"
+		local text = Instance.new("TextLabel")
+		text.Text = "by uwuxino"
+		text.Size = UDim2.new(0,150,0,30)
+		text.Position = UDim2.new(0,10,1,-40)  -- góc dưới trái
+		text.TextColor3 = Color3.new(1,0,0)
+		text.BackgroundTransparency = 1
+		text.Font = Enum.Font.GothamBold
+		text.TextScaled = true
+		text.Parent = gui
+
+		button.MouseButton1Click:Connect(function()
+			invisible = not invisible
+			for _,v in ipairs(char:GetDescendants()) do
+				if v:IsA("BasePart") and v.Name ~= "HumanoidRootPart" then
+					v.Transparency = invisible and 1 or 0
+					if v:FindFirstChild("face") then
+						v.face.Transparency = invisible and 1 or 0
+					end
+				end
+				if v:IsA("Decal") then
+					v.Transparency = invisible and 1 or 0
+				end
+			end
+		end)
+	end
+
+	-- Keyboard H toggle
+	UIS.InputBegan:Connect(function(input, gp)
+		if gp then return end
+		if input.KeyCode == Enum.KeyCode.H then
+			invisible = not invisible
+			for _,v in ipairs(char:GetDescendants()) do
+				if v:IsA("BasePart") and v.Name ~= "HumanoidRootPart" then
+					v.Transparency = invisible and 1 or 0
+					if v:FindFirstChild("face") then
+						v.face.Transparency = invisible and 1 or 0
+					end
+				end
+				if v:IsA("Decal") then
+					v.Transparency = invisible and 1 or 0
+				end
+			end
+		end
+	end)
+end
+
+player.CharacterAdded:Connect(setupCharacter)
+
+if player.Character then
+	setupCharacter(player.Character)
+end
